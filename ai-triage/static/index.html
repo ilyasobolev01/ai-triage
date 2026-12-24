@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Triage — Панель управления</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">⚡</span>
+                    <span class="logo-text">AI Triage</span>
+                </div>
+                <span class="header-subtitle">Система автоматического разбора алертов</span>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Подключено</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="investigations">
+                <span class="nav-icon">📋</span>
+                Расследования
+            </button>
+            <button class="nav-btn" data-tab="new-alert">
+                <span class="nav-icon">🚨</span>
+                Тестовый алерт
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <span class="nav-icon">⚙️</span>
+                Настройки
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Investigations Tab -->
+            <section id="tab-investigations" class="tab-content active">
+                <div class="tab-header">
+                    <h2>История расследований</h2>
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <span>🔄</span> Обновить
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <select id="filterSeverity" class="select-input">
+                        <option value="">Все критичности</option>
+                        <option value="critical">Critical</option>
+                        <option value="warning">Warning</option>
+                        <option value="info">Info</option>
+                    </select>
+                    <select id="filterStatus" class="select-input">
+                        <option value="">Все статусы</option>
+                        <option value="completed">Завершено</option>
+                        <option value="processing">В процессе</option>
+                        <option value="pending">Ожидание</option>
+                        <option value="failed">Ошибка</option>
+                    </select>
+                    <input type="text" id="filterService" class="text-input" placeholder="Фильтр по сервису...">
+                </div>
+
+                <div class="table-container">
+                    <table class="table" id="investigationsTable">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Сервис</th>
+                                <th>Алерт</th>
+                                <th>Критичность</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investigationsBody">
+                            <tr class="loading-row">
+                                <td colspan="6">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <div class="empty-icon">📭</div>
+                    <p>Расследований пока нет</p>
+                    <p class="empty-hint">Отправьте тестовый алерт или дождитесь срабатывания мониторинга</p>
+                </div>
+            </section>
+
+            <!-- Investigation Detail Modal -->
+            <div class="modal" id="detailModal">
+                <div class="modal-overlay"></div>
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Расследование <span id="detailId"></span></h3>
+                        <button class="modal-close" id="detailClose">&times;</button>
+                    </div>
+                    <div class="modal-body" id="detailBody">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Alert Tab -->
+            <section id="tab-new-alert" class="tab-content">
+                <div class="tab-header">
+                    <h2>Отправить тестовый алерт</h2>
+                </div>
+
+                <form class="form" id="testAlertForm">
+                    <div class="form-group">
+                        <label class="form-label" for="alertName">
+                            Название алерта <span class="required">*</span>
+                        </label>
+                        <input type="text" id="alertName" class="text-input" value="HighErrorRate" required>
+                        <span class="form-error" id="errorAlertName"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="alertService">
+                            Сервис <span class="required">*</span>
+                        </label>
+                        <input type="text" id="alertService" class="text-input" value="payment-service" required>
+                        <span class="form-error" id="errorAlertService"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="alertSeverity">Критичность</label>
+                        <select id="alertSeverity" class="select-input">
+                            <option value="critical">Critical</option>
+                            <option value="warning">Warning</option>
+                            <option value="info">Info</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="alertDescription">Описание</label>
+                        <textarea id="alertDescription" class="textarea-input" rows="3">5xx error rate exceeded 15% for 2 minutes</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="sendAlertBtn">
+                        <span>🚀</span> Отправить алерт
+                    </button>
+                </form>
+
+                <div class="alert-result" id="alertResult" style="display:none;">
+                    <div class="alert-result-icon">✅</div>
+                    <p>Алерт отправлен!</p>
+                    <p class="alert-result-hint">ID расследования: <code id="alertResultId"></code></p>
+                    <button class="btn btn-secondary" id="viewResultBtn">Просмотреть расследование</button>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="tab-settings" class="tab-content">
+                <div class="tab-header">
+                    <h2>Настройки системы</h2>
+                </div>
+
+                <form class="form" id="settingsForm">
+                    <fieldset class="form-fieldset">
+                        <legend>Подключения</legend>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cfgMcpUrl">MCP Server URL</label>
+                            <input type="url" id="cfgMcpUrl" class="text-input" placeholder="http://mcp-server:8001/sse">
+                            <span class="form-hint">Адрес MCP-сервера для подключения инструментов агента</span>
+                            <span class="form-error" id="errorMcpUrl"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cfgTgToken">Telegram Bot Token</label>
+                            <input type="password" id="cfgTgToken" class="text-input" placeholder="•••••••••" disabled>
+                            <span class="form-hint">⚠️ Изменяется только через .env файл (требование безопасности)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cfgTgChatId">Telegram Chat ID</label>
+                            <input type="text" id="cfgTgChatId" class="text-input" placeholder="•••••••••" disabled>
+                            <span class="form-hint">⚠️ Изменяется только через .env файл (требование безопасности)</span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+                        <legend>Модель LLM</legend>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cfgModel">Модель</label>
+                            <input type="text" id="cfgModel" class="text-input" placeholder="openai/gpt-oss-120b">
+                            <span class="form-hint">Имя модели в формате провайдера (Groq, OpenAI, Ollama)</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="cfgTemp">Температура</label>
+                            <div class="range-group">
+                                <input type="range" id="cfgTemp" class="range-input" min="0" max="2" step="0.1" value="0.1">
+                                <span class="range-value" id="cfgTempValue">0.1</span>
+                            </div>
+                            <span class="form-hint">0 — детерминированный ответ, 2 — максимальная креативность</span>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="saveSettingsBtn">
+                            <span>💾</span> Сохранить
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="resetSettingsBtn">
+                            Сбросить
+                        </button>
+                    </div>
+                </form>
+
+                <div class="settings-saved" id="settingsSaved" style="display:none;">
+                    ✅ Настройки сохранены
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span>AI Triage v1.0 • MCP Protocol • FastAPI + Groq</span>
+            <span class="footer-separator">•</span>
+            <span id="footerTime"></span>
+        </footer>
+    </div>
+
+    <!-- Konami Code Easter Egg: retro terminal mode -->
+    <div id="retroOverlay" class="retro-overlay" style="display:none;">
+        <div class="retro-scanlines"></div>
+        <div class="retro-content">
+            <pre class="retro-ascii">
+    ╔══════════════════════════════════════════╗
+    ║   RETRO TERMINAL MODE — ACTIVATED       ║
+    ║                                          ║
+    ║   > AI Triage v0.0.1-alpha              ║
+    ║   > (c) 1987 Cyberdyne Systems           ║
+    ║                                          ║
+    ║   > SYSTEM STATUS: ALL NOMINAL           ║
+    ║   > AGENT: ONLINE                        ║
+    ║   > MCP: CONNECTED                       ║
+    ║                                          ║
+    ║   > Press ESC to return to the future    ║
+    ╚══════════════════════════════════════════╝
+            </pre>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

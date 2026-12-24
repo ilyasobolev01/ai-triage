@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Triage — Превью интерфейса</title>
+    <style>
+        :root {
+            --bg-primary: #0f1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #1c2128;
+            --bg-hover: #21262d;
+            --border-color: #30363d;
+            --border-light: #21262d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #484f58;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-yellow: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #bc8cff;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --transition: 0.2s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .preview-container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .preview-header {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+        .preview-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .preview-header p { color: var(--text-secondary); }
+        .preview-section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .preview-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .preview-note {
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .preview-note strong { color: var(--accent-blue); }
+        
+        /* Mock UI elements */
+        .mock-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+        .mock-logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+        .mock-logo-icon { font-size: 1.5rem; }
+        .mock-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .mock-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 6px var(--accent-green);
+        }
+        .mock-nav {
+            display: flex;
+            gap: 0.25rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .mock-nav-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .mock-nav-btn.active {
+            background: var(--bg-tertiary);
+            border-color: var(--border-color);
+            color: var(--accent-blue);
+        }
+        .mock-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-primary);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            overflow: hidden;
+        }
+        .mock-table th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            background: var(--bg-tertiary);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .mock-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.85rem;
+        }
+        .mock-table tr:hover td { background: var(--bg-hover); }
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+        .badge-critical { background: rgba(248,81,73,0.15); color: var(--accent-red); }
+        .badge-warning { background: rgba(210,153,34,0.15); color: var(--accent-yellow); }
+        .badge-info { background: rgba(88,166,255,0.15); color: var(--accent-blue); }
+        .badge-completed { background: rgba(63,185,80,0.15); color: var(--accent-green); }
+        .badge-processing { background: rgba(88,166,255,0.15); color: var(--accent-blue); }
+        .mock-btn {
+            padding: 0.4rem 0.8rem;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .mock-btn:hover { background: var(--bg-hover); }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .feature-card {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+        .feature-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-blue);
+        }
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .feature-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        
+        .easter-egg-hint {
+            background: linear-gradient(135deg, rgba(188,140,255,0.1), rgba(88,166,255,0.1));
+            border: 1px solid rgba(188,140,255,0.3);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .easter-egg-hint h3 {
+            color: var(--accent-purple);
+            margin-bottom: 0.5rem;
+        }
+        .easter-egg-hint code {
+            display: inline-block;
+            background: var(--bg-primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: var(--accent-purple);
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-container">
+        <div class="preview-header">
+            <h1>⚡ AI Triage — Веб-интерфейс</h1>
+            <p>Превью дизайна с тёмной темой</p>
+        </div>
+
+        <div class="preview-note">
+            <strong>ℹ️ Примечание:</strong> Это статический превью. Реальный интерфейс доступен после запуска приложения по адресу <code>http://localhost:8000</code>
+        </div>
+
+        <div class="preview-section">
+            <h2>📋 Главная страница — Расследования</h2>
+            
+            <div class="mock-header">
+                <div class="mock-logo">
+                    <span class="mock-logo-icon">⚡</span>
+                    <span>AI Triage</span>
+                </div>
+                <div class="mock-status">
+                    <span class="mock-status-dot"></span>
+                    <span>Подключено</span>
+                </div>
+            </div>
+            
+            <div class="mock-nav">
+                <button class="mock-nav-btn active">📋 Расследования</button>
+                <button class="mock-nav-btn">🚨 Тестовый алерт</button>
+                <button class="mock-nav-btn">⚙️ Настройки</button>
+            </div>
+            
+            <table class="mock-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Сервис</th>
+                        <th>Алерт</th>
+                        <th>Критичность</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="color: var(--text-muted);">16.12.2026 10:45</td>
+                        <td>payment-service</td>
+                        <td>HighErrorRate</td>
+                        <td><span class="badge badge-critical">critical</span></td>
+                        <td><span class="badge badge-completed">Завершено</span></td>
+                        <td><button class="mock-btn">Подробнее</button></td>
+                    </tr>
+                    <tr>
+                        <td style="color: var(--text-muted);">16.12.2026 10:32</td>
+                        <td>auth-service</td>
+                        <td>HighLatency</td>
+                        <td><span class="badge badge-warning">warning</span></td>
+                        <td><span class="badge badge-completed">Завершено</span></td>
+                        <td><button class="mock-btn">Подробнее</button></td>
+                    </tr>
+                    <tr>
+                        <td style="color: var(--text-muted);">16.12.2026 10:15</td>
+                        <td>api-gateway</td>
+                        <td>ConnectionTimeout</td>
+                        <td><span class="badge badge-info">info</span></td>
+                        <td><span class="badge badge-processing">В процессе</span></td>
+                        <td><button class="mock-btn">Подробнее</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="preview-section">
+            <h2>✨ Основные возможности</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌙</div>
+                    <h3>Тёмная тема</h3>
+                    <p>Современный дизайн с тёмной цветовой схемой, оптимизированный для длительной работы</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>История расследований</h3>
+                    <p>Таблица с фильтрами по критичности, статусу и сервису. Автообновление каждые 10 секунд</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Детальный просмотр</h3>
+                    <p>Полная информация: исходный алерт, ход рассуждений агента, итоговый отчёт</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>Экспорт отчётов</h3>
+                    <p>Скачивание в форматах Markdown и PDF через браузерную печать</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>Настройки</h3>
+                    <p>Управление параметрами модели LLM, URL MCP-сервера через веб-интерфейс</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Адаптивность</h3>
+                    <p>Корректное отображение на экранах от 1024px и шире</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h2>🎮 Пасхальное яйцо</h2>
+            <div class="easter-egg-hint">
+                <h3>Ретро-терминальный режим</h3>
+                <p>Введите Konami Code на любой странице интерфейса:</p>
+                <code>↑ ↑ ↓ ↓ ← → ← → B A</code>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+                    Активируется стиль старого терминала с зелёным текстом и сканлайнами
+                </p>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h2>🚀 Быстрый старт</h2>
+            <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.8;">
+                <div style="color: var(--text-muted);"># 1. Настройте окружение</div>
+                <div>cp .env.example .env</div>
+                <div style="color: var(--text-muted);"># Заполните GROQ_API_KEY, TELEGRAM_BOT_TOKEN и др.</div>
+                <br>
+                <div style="color: var(--text-muted);"># 2. Запустите через Docker</div>
+                <div>docker compose up --build</div>
+                <br>
+                <div style="color: var(--text-muted);"># 3. Откройте веб-интерфейс</div>
+                <div style="color: var(--accent-blue);">http://localhost:8000</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

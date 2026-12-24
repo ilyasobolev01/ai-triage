@@ -1,0 +1,32 @@
+2026-12-03 11:35:47 INFO Starting payment-service v1.4.2
+2026-12-03 11:35:47 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 11:35:47 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 11:35:47 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:15:56 INFO Starting payment-service v1.4.2
+2026-12-03 12:15:56 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:15:56 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:15:56 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:18:26 INFO Starting payment-service v1.4.2
+2026-12-03 12:18:26 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:18:26 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:18:26 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:22:51 INFO Starting payment-service v1.4.2
+2026-12-03 12:22:51 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:22:51 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:22:51 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:33:07 INFO Starting payment-service v1.4.2
+2026-12-03 12:33:07 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:33:07 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:33:07 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:39:04 INFO Starting payment-service v1.4.2
+2026-12-03 12:39:04 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:39:04 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:39:04 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:48:22 INFO Starting payment-service v1.4.2
+2026-12-03 12:48:22 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:48:22 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:48:22 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+2026-12-03 12:52:52 INFO Starting payment-service v1.4.2
+2026-12-03 12:52:52 WARN Slow query detected (1450ms) on db-prod-01
+2026-12-03 12:52:52 ERROR ConnectionRefusedError: failed to connect to postgres://admin:SuperSecretPass123@10.0.14.22:5432/payments
+2026-12-03 12:52:52 CRITICAL Payment worker crashed. Token: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
